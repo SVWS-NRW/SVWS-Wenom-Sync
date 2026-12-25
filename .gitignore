@@ -1,0 +1,23 @@
+# Zugangsdaten und lokale Konfiguration (enthalten Kennwörter!)
+.env
+.env.*
+!.env.example
+wenom-sync.conf
+*.conf
+!*.conf.example
+
+# Logs und Lock-Dateien
+*.log
+*.lock
+
+# Zertifikate und Schlüssel
+*.pem
+*.key
+*.crt
+
+# Editor / Betriebssystem
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

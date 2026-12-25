@@ -1,0 +1,14 @@
+# Konfiguration für wenom_sync.sh  (Ablage z.B. unter /etc/svws/wenom-sync.conf, chmod 600!)
+#
+# Basis-URL des SVWS-Servers (ohne Schema, ohne abschließenden Schrägstrich):
+URL=https://svws.example.de
+
+# Ein Eintrag pro Schule (Schema) und Benutzer:
+#   schema:benutzer:verbindung:kennwort
+#   verbindung = ID der WeNoM-Verbindung oder "alle" (alle hinterlegten Verbindungen, benötigt jq)
+#   Das Kennwort steht am Zeilenende und darf Doppelpunkte enthalten.
+gymnasium_musterstadt:wenom-sync:alle:GeheimesKennwort1
+realschule_beispiel:sync-realschule:1:AnderesKennwort2
+# Eine Schule mit mehreren Benutzern (z.B. getrennte Verantwortlichkeiten) ist ebenfalls möglich:
+# gesamtschule_test:sync-a:1:Kennwort3
+# gesamtschule_test:sync-b:2:Kennwort4
