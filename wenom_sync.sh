@@ -23,7 +23,9 @@ if [ -r "$ENVFILE" ]; then
 	# Die Datei wird als Shell-Code gelesen: nur laden, wenn sie vertrauenswürdig ist.
 	read -r env_owner env_perm < <(stat -c '%u %a' "$ENVFILE")
 	if { [ "$env_owner" = "$(id -u)" ] || [ "$env_owner" = 0 ]; } && [ $(( 8#$env_perm & 8#022 )) -eq 0 ]; then
-		set -a; . "$ENVFILE"; set +a
+		# Jeder Fehler in der Datei (z.B. fehlende Anführungszeichen) führt zum Abbruch.
+		trap 'echo "FEHLER: Die Datei $ENVFILE enthält einen Fehler, Abbruch (Werte mit Leerzeichen oder Sonderzeichen in einfache Anführungszeichen setzen)." >&2; exit 2' ERR
+		set -eE -a; . "$ENVFILE"; set +eE +a; trap - ERR
 		[ $(( 8#$env_perm & 8#077 )) -eq 0 ] || echo "WARNUNG: '$ENVFILE' ist für andere Benutzer lesbar (chmod 600 empfohlen)." >&2
 	else
 		echo "WARNUNG: '$ENVFILE' wird ignoriert (muss dem Benutzer oder root gehören und darf für andere nicht beschreibbar sein)." >&2

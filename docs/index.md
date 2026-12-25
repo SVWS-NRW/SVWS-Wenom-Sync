@@ -129,7 +129,7 @@ Bei einem selbstsignierten Zertifikat meldet `curl` `SSL certificate problem: se
 openssl s_client -connect svws.example.de:443 -servername svws.example.de </dev/null | openssl x509 -outform PEM > /etc/svws/ca.pem
 ```
 
-In der `.env` oder der Umgebung: `WENOM_SYNC_CURL_OPTS=--cacert /etc/svws/ca.pem`
+In der `.env` oder der Umgebung: `WENOM_SYNC_CURL_OPTS='--cacert /etc/svws/ca.pem'` (in der `.env` mit Anführungszeichen)
 
 ## Fehlersuche
 
